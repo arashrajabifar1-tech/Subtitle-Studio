@@ -5,6 +5,7 @@ test("reject invalid minute",()=>assert.throws(()=>parseTime("00:61:00,000")));
 test("parse CRLF and BOM",()=>{const x=parseSRT("\uFEFF1\r\n00:00:01,000 --> 00:00:02,500\r\nسلام");assert.equal(x.length,1);assert.equal(x[0].text,"سلام")});
 test("parse multiline and serialize",()=>{const x=parseSRT("1\n00:00:00,000 --> 00:00:01,000\nخط یک\nخط دو");assert.equal(x[0].text,"خط یک\nخط دو");assert.match(serializeSRT(x),/خط یک\nخط دو/)});
 test("invalid SRT throws",()=>assert.throws(()=>parseSRT("not subtitles")));
-test("shift never creates negative time",()=>{const x=shiftEntries([{start:100,end:500}],-200);assert.equal(x[0].start,0);assert.equal(x[0].end,300)});
+test("reject reversed cue and empty text",()=>{assert.throws(()=>parseSRT("1\n00:00:02,000 --> 00:00:01,000\nمتن"));assert.throws(()=>parseSRT("1\n00:00:01,000 --> 00:00:02,000"))});
+test("negative shift preserves cue duration and never goes below zero",()=>{const x=shiftEntries([{start:100,end:500},{start:700,end:1000}],-200);assert.deepEqual(x,[{start:0,end:400},{start:600,end:900}])});
 test("validate overlap and order",()=>{const issues=validateEntries([{start:0,end:2000,text:"a"},{start:1000,end:3000,text:"b"}]);assert.ok(issues.some(x=>x.message.includes("هم‌پوشانی")))});
 test("sort stable by start",()=>{assert.deepEqual(sortEntries([{start:5,end:6},{start:1,end:2}]).map(x=>x.start),[1,5])});
