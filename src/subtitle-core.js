@@ -21,7 +21,10 @@ export function parseSRT(input) {
     const match=lines[ti].match(/^\s*(\d{1,3}:\d{2}:\d{2}[,.]\d{1,3})\s*-->\s*(\d{1,3}:\d{2}:\d{2}[,.]\d{1,3})(?:\s+.*)?$/);
     if(!match) throw new Error("خط زمان در بلوک "+(i+1)+" قابل خواندن نیست.");
     const start=parseTime(match[1]), end=parseTime(match[2]);
-    out.push({id:out.length+1,start,end,text:lines.slice(ti+1).join("\n").trim()});
+    if(end<=start) throw new Error("زمان پایان در بلوک "+(i+1)+" باید بعد از شروع باشد.");
+    const caption=lines.slice(ti+1).join("\n").trim();
+    if(!caption) throw new Error("متن زیرنویس در بلوک "+(i+1)+" خالی است.");
+    out.push({id:out.length+1,start,end,text:caption});
   }
   if(!out.length) throw new Error("هیچ بلوک معتبر SRT پیدا نشد.");
   return out;
@@ -31,7 +34,9 @@ export function serializeSRT(entries) {
 }
 export function shiftEntries(entries,delta) {
   if(!Number.isFinite(delta)) throw new Error("مقدار جابه‌جایی معتبر نیست.");
-  return entries.map(e=>({...e,start:Math.max(0,e.start+delta),end:Math.max(0,e.end+delta)}));
+  const minStart=entries.length?Math.min(...entries.map(e=>e.start)):0;
+  const safeDelta=Math.max(delta,-minStart);
+  return entries.map(e=>({...e,start:e.start+safeDelta,end:e.end+safeDelta}));
 }
 export function validateEntries(entries) {
   const issues=[];
