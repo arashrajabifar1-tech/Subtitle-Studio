@@ -1,0 +1,10 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {parseTime,formatTime,parseSRT,serializeSRT,shiftEntries,validateEntries,sortEntries} from "../src/subtitle-core.js";
+test("time roundtrip",()=>{assert.equal(parseTime("01:02:03,045"),3723045);assert.equal(formatTime(3723045),"01:02:03,045")});
+test("reject invalid minute",()=>assert.throws(()=>parseTime("00:61:00,000")));
+test("parse CRLF and BOM",()=>{const x=parseSRT("\uFEFF1\r\n00:00:01,000 --> 00:00:02,500\r\nسلام");assert.equal(x.length,1);assert.equal(x[0].text,"سلام")});
+test("parse multiline and serialize",()=>{const x=parseSRT("1\n00:00:00,000 --> 00:00:01,000\nخط یک\nخط دو");assert.equal(x[0].text,"خط یک\nخط دو");assert.match(serializeSRT(x),/خط یک\nخط دو/)});
+test("invalid SRT throws",()=>assert.throws(()=>parseSRT("not subtitles")));
+test("shift never creates negative time",()=>{const x=shiftEntries([{start:100,end:500}],-200);assert.equal(x[0].start,0);assert.equal(x[0].end,300)});
+test("validate overlap and order",()=>{const issues=validateEntries([{start:0,end:2000,text:"a"},{start:1000,end:3000,text:"b"}]);assert.ok(issues.some(x=>x.message.includes("هم‌پوشانی")))});
+test("sort stable by start",()=>{assert.deepEqual(sortEntries([{start:5,end:6},{start:1,end:2}]).map(x=>x.start),[1,5])});
