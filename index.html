@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><meta name="description" content="ویرایشگر سبک و آفلاین زیرنویس فارسی و SRT">
+<title>Subtitle Studio | استودیو زیرنویس</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./"><span class="logo">S</span><span>Subtitle <b>Studio</b><small>استودیوی زیرنویس</small></span></a><div class="top-actions"><span class="version">نسخه ۰.۱.۰</span><button id="installBtn" class="ghost" hidden>نصب برنامه</button></div></header>
+<main class="shell">
+<section class="welcome"><div><p class="eyebrow">سبک · خصوصی · فارسی‌محور</p><h1>زیرنویس را <em>دقیق</em> ویرایش کن.</h1><p class="muted">فایل SRT را باز کن، زمان‌بندی را اصلاح کن، ترجمه و متن را ویرایش کن و خروجی بگیر. پردازش پایه در همین مرورگر انجام می‌شود.</p></div><div class="privacy"><span>●</span> فایل‌ها روی دستگاهت می‌مانند</div></section>
+<section class="toolbar card">
+<label class="file-btn">باز کردن زیرنویس SRT<input id="srtFile" type="file" accept=".srt,.txt,application/x-subrip,text/plain"></label>
+<button id="newBtn" class="secondary">زیرنویس جدید</button><button id="sampleBtn" class="secondary">نمونه آزمایشی</button>
+<span class="spacer"></span><button id="exportBtn" class="primary" disabled>دریافت SRT</button>
+</section>
+<section class="workspace">
+<div class="editor card">
+<div class="section-head"><div><h2>ویرایشگر زیرنویس</h2><p id="fileInfo" class="muted small">هنوز فایلی باز نشده</p></div><div class="counter" id="counter">۰ ردیف</div></div>
+<div class="tools"><input id="searchInput" type="search" placeholder="جست‌وجو در متن…"><input id="replaceInput" type="text" placeholder="جایگزینی با…"><button id="replaceBtn" class="secondary" disabled>جایگزینی همه</button><button id="shiftBtn" class="secondary" disabled>جابجایی زمان</button></div>
+<div id="entries" class="entries empty"><div class="empty-state"><div class="empty-icon">字幕</div><b>زیرنویست را وارد کن</b><p>یا با «نمونه آزمایشی» ابزار را امتحان کن.</p></div></div>
+<div class="editor-footer"><button id="addBtn" class="secondary" disabled>＋ افزودن ردیف</button><button id="sortBtn" class="secondary" disabled>مرتب‌سازی زمانی</button><button id="clearBtn" class="danger-ghost" disabled>پاک‌کردن همه</button></div>
+</div>
+<aside class="side">
+<div class="card preview-card"><div class="section-head"><h2>پیش‌نمایش ویدئو</h2><span class="muted small">محلی</span></div><label class="video-pick">انتخاب ویدئو<input id="videoFile" type="file" accept="video/*"></label><video id="video" controls playsinline></video><div id="subtitlePreview" class="subtitle-preview">متن زیرنویس در این قسمت نمایش داده می‌شود</div><p class="muted small">این نسخه ویدئو را فقط برای پیش‌نمایش باز می‌کند؛ فایل اصلی تغییر نمی‌کند.</p></div>
+<div class="card tools-card"><h2>ابزارهای سریع</h2><button id="validateBtn" class="wide secondary" disabled>بررسی خطاهای زمان‌بندی</button><button id="rtlBtn" class="wide secondary" disabled>یکسان‌سازی جهت متن فارسی</button><div id="status" class="status" role="status" aria-live="polite">آماده‌به‌کار</div></div>
+<div class="card roadmap"><h3>قابلیت‌های پردازش ویدئو</h3><p><b>استخراج ترک داخلی، OCR و خروجی MP4</b> به موتورهای تخصصی FFmpeg و OCR نیاز دارند. این بخش‌ها هنوز در این نسخه فعال نیستند و با برچسب آماده‌سازی نمایش داده می‌شوند؛ هیچ پردازشی به‌صورت جعلی انجام نمی‌شود.</p><span class="tag">در حال توسعه</span></div>
+</aside>
+</section>
+<footer>Subtitle Studio · نسخه اولیه ۰.۱.۰ · بدون ارسال فایل به سرور</footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
